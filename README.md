@@ -32,7 +32,7 @@
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/excelerate_connect.git
+   git@github.com:excelerate-connect-app/excelerate-connect-app.git
    cd excelerate_connect
    ```
 
