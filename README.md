@@ -207,7 +207,7 @@ This project is part of the Excelerate Flutter Mobile Development Internship.
 
 For issues or questions:
 - Create an issue in this repository
-- Contact: [Your Email]
+- Contact: ericmutembei60@gmail.com
 - Documentation: See `/docs` folder
 
 ## 🔗 Links
