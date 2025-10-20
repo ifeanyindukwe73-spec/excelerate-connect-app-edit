@@ -334,32 +334,36 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (program.rewards.badge)
-                          const Text(
-                            '• Digital badge upon completion',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppTheme.textDark,
-                              height: 1.6,
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 12,
+                          children: [
+                            if (program.rewards.badge)
+                              _buildRewardCard(
+                                icon: Icons.military_tech,
+                                color: const Color(0xFFFFD54F),
+                                title: 'Digital Badge',
+                                description:
+                                    'Show off your verified achievement',
+                              ),
+                            _buildRewardCard(
+                              icon: Icons.star,
+                              color: const Color(0xFF4FC3F7),
+                              title: '${program.rewards.points} Points',
+                              description:
+                                  'Earn micro-scholarship points for your effort',
                             ),
-                          ),
-                        Text(
-                          '• ${program.rewards.points} micro-scholarship points',
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: AppTheme.textDark,
-                            height: 1.6,
-                          ),
+                            if (program.rewards.certificate)
+                              _buildRewardCard(
+                                icon: Icons.workspace_premium,
+                                color: const Color(0xFF81C784),
+                                title: 'Certificate',
+                                description:
+                                    'Receive a professional certificate on completion',
+                              ),
+                          ],
                         ),
-                        if (program.rewards.certificate)
-                          const Text(
-                            '• Certificate of completion',
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppTheme.textDark,
-                              height: 1.6,
-                            ),
-                          ),
                       ],
                     ),
                   ),
@@ -502,4 +506,59 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       ),
     );
   }
+}
+
+Widget _buildRewardCard({
+  required IconData icon,
+  required Color color,
+  required String title,
+  required String description,
+}) {
+  return Container(
+    width: 160,
+    padding: const EdgeInsets.all(14),
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(16),
+      boxShadow: [
+        BoxShadow(
+          color: color.withOpacity(0.25),
+          blurRadius: 8,
+          offset: const Offset(0, 4),
+        ),
+      ],
+      border: Border.all(color: color.withOpacity(0.3)),
+    ),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          padding: const EdgeInsets.all(8),
+          decoration: BoxDecoration(
+            color: color.withOpacity(0.15),
+            shape: BoxShape.circle,
+          ),
+          child: Icon(icon, color: color, size: 24),
+        ),
+        const SizedBox(height: 10),
+        Text(
+          title,
+          style: TextStyle(
+            color: color,
+            fontWeight: FontWeight.bold,
+            fontSize: 15,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          description,
+          style: const TextStyle(
+            color: AppTheme.textDark,
+            fontSize: 12,
+            height: 1.4,
+          ),
+        ),
+      ],
+    ),
+  );
 }
